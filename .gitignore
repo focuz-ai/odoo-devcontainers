@@ -1,0 +1,47 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+# uv.lock
+
+.vscode/*
+!.vscode/launch.json.example
+
+# Claude
+.claude/*
+!.claude/skills
+!.claude/agents
+
+# Repositorios de Odoo
+odoo
+enterprise
+design-themes
+industry
+
+# WSL
+*.Identifier
+
+# window installation config file
+config/*
+!config/dev.conf.example
+!config/prod.conf.example
+# Third Party Addons
+vendor/*
+!vendor/.gitkeep
+# src/*
+!src/.gitkeep
+# Developer files addons
+# src/dev/*
+!src/dev/.gitkeep
+# Projects files addons
+# src/projects/*
+!src/projects/.gitkeep
+# Migrate files addons
+# src/migrate/*
+!src/migrate/.gitkeep

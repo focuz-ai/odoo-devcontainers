@@ -1,0 +1,70 @@
+version: "3"
+
+services:
+  odoo:
+    container_name: odoo_19_dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ..:/workspace
+      - ${ODOO_SERVER}:/workspace/odoo:ro
+      - ${ENTERPRISE_ADDONS}:/workspace/enterprise:ro
+      - odoo-data:/var/lib/odoo
+    command: sleep infinity
+    ports:
+      - "8069:8069"
+      - "8071:8071"
+      - "8072:8072"
+    networks:
+      - shared-net
+  pgdb:
+    container_name: pgdb_dev
+    restart: unless-stopped
+    build:
+      context: ./
+      dockerfile: ./postgres/Dockerfile
+      args:
+        - POSTGRES_TAG=${POSTGRES_TAG}
+        - LOAD_LANGUAGE
+        - PGVECTOR_VERSION=${PGVECTOR_VERSION:-0.8.1}
+    volumes:
+      - pgdb-data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB
+      - POSTGRES_USER
+      - POSTGRES_PASSWORD=admin
+      - DB_USER
+      - DB_TEMPLATE
+      - UNACCENT_TEMPLATE
+      - PGADMING_DB_NAME
+      - PGADMING_DB_USER
+      - PGADMIN_DB_PASSWORD
+    ports:
+      - "${DB_PORT}:5432"
+    networks:
+      - shared-net
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    restart: unless-stopped
+    ports:
+      - "9085:80"
+    container_name: pgadmin
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@example.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    networks:
+      - shared-net
+
+volumes:
+  odoo-data:
+  pgdb-data:
+  pgadmin-data:
+
+networks:
+  shared-net:
+    external: true
+    name: shared-net
